@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upwork $10 Sprint Dashboard</title>
+  <meta name="description" content="A compact dashboard of prioritized Upwork micro-gigs, copy-ready cover letters, filters, and hard-stop rules for landing a first $10 task.">
+  <meta property="og:title" content="Upwork $10 Sprint Dashboard">
+  <meta property="og:description" content="Browse prioritized Upwork micro-gigs, filter by category, and copy ready-to-submit proposal text.">
+  <meta property="og:image" content="social-card.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Upwork $10 Sprint Dashboard">
+  <meta name="twitter:description" content="A practical dashboard for finding and applying to small Upwork tasks quickly.">
+  <meta name="twitter:image" content="social-card.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">2026-06-15 live sprint</p>
+        <h1><span>Upwork $10 Sprint</span> <span>Dashboard</span></h1>
+        <p class="lead">Prioritized micro-gigs, copy-ready proposals, and hard-stop rules for earning the first verified $10.</p>
+      </div>
+      <div class="status-panel" aria-label="Sprint status">
+        <div>
+          <span class="metric" id="jobCount">0</span>
+          <span class="metric-label">opportunities</span>
+        </div>
+        <div>
+          <span class="metric">$10+</span>
+          <span class="metric-label">target</span>
+        </div>
+        <div>
+          <span class="metric">0</span>
+          <span class="metric-label">boost connects</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Opportunity filters">
+      <label class="search-label" for="searchInput">Search</label>
+      <input id="searchInput" type="search" placeholder="Search WordPress, Squarespace, audit..." autocomplete="off">
+
+      <div class="control-group" aria-label="Category filters">
+        <button class="chip active" type="button" data-filter="category" data-value="all">All</button>
+        <button class="chip" type="button" data-filter="category" data-value="WordPress">WordPress</button>
+        <button class="chip" type="button" data-filter="category" data-value="Squarespace">Squarespace</button>
+        <button class="chip" type="button" data-filter="category" data-value="Audit">Audit</button>
+        <button class="chip" type="button" data-filter="category" data-value="Testing">Testing</button>
+      </div>
+
+      <div class="control-group" aria-label="Priority filters">
+        <button class="chip active" type="button" data-filter="priority" data-value="all">Any priority</button>
+        <button class="chip" type="button" data-filter="priority" data-value="1">Top 3</button>
+        <button class="chip" type="button" data-filter="priority" data-value="2">Backup</button>
+      </div>
+
+      <p class="result-line"><span id="resultCount">0</span> matching opportunities</p>
+    </section>
+
+    <section class="dashboard-grid">
+      <section class="opportunities" aria-label="Opportunity cards">
+        <div id="cards"></div>
+      </section>
+
+      <aside class="side-panel" aria-label="Rules and workflow">
+        <section class="panel-block">
+          <h2>Apply Defaults</h2>
+          <ul id="defaults"></ul>
+        </section>
+        <section class="panel-block danger">
+          <h2>Hard Stops</h2>
+          <ul id="hardStops"></ul>
+        </section>
+        <section class="panel-block">
+          <h2>Client Reply</h2>
+          <p id="replyText"></p>
+          <button class="copy-small" type="button" data-copy-target="replyText">Copy reply</button>
+        </section>
+        <section class="panel-block">
+          <h2>Sources</h2>
+          <ul id="sources"></ul>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
