@@ -2,6 +2,12 @@
 
 This is a static website. It can be opened locally or deployed to GitHub Pages, Netlify, Vercel, Cloudflare Pages, or any static host.
 
+Live site:
+
+```text
+https://zhenzheng1-ctrl.github.io/upwork-10-sprint-dashboard/
+```
+
 ## Local Preview
 
 Open `index.html` in a browser.
